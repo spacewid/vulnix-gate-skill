@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "id": "npm:lodash:GHSA-xxxx",
+      "package": "lodash",
+      "severity": "high",
+      "blocking": true,
+      "source": "npm-audit",
+      "identifiers": ["GHSA-xxxx"]
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "blocking": 1,
+    "by_severity": { "high": 1 }
+  },
+  "advanced": {
+    "status": "skipped",
+    "reason": "free_scan_already_blocking"
+  }
+}

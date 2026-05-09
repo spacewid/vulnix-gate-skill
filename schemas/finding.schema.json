@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finding",
+  "type": "object",
+  "required": ["id", "package", "severity", "blocking", "source"],
+  "properties": {
+    "id": { "type": "string" },
+    "package": { "type": "string" },
+    "severity": { "type": "string" },
+    "blocking": { "type": "boolean" },
+    "source": { "type": "string", "description": "npm-audit | pip-audit | vulnix-api" },
+    "identifiers": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
