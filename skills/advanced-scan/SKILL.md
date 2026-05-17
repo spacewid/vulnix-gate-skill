@@ -1,3 +1,12 @@
+---
+name: vulnix-gate-advanced-scan
+description: >-
+  Runs authenticated Vulnix Advanced Scan through the evaluate API after free
+  local audit, or when the user requests deep/policy scan. Use when blocking
+  findings need backend verification, Vulnix API is configured, or user says
+  advanced scan, vulnix evaluate, or security-gate API.
+---
+
 # Vulnix Gate Skill (Advanced Scan)
 
 ## Purpose

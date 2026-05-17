@@ -16,6 +16,8 @@ Skill-first security gate for coding agents.
 - `tools/` - helper scripts
 - `schemas/` - unified JSON contracts
 - `examples/` - sample payloads
+- `hooks/` - Cursor + git reminder templates (optional)
+- `templates/AGENTS-reminders.snippet.md` - paste into project AGENTS.md
 
 ## Tools (quick pipe)
 

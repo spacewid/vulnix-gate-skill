@@ -1,3 +1,12 @@
+---
+name: vulnix-gate
+description: >-
+  Runs dependency security gate via local npm audit and pip-audit, normalizes
+  findings, and returns PASS/FAIL verdict. Optionally escalates to Vulnix Advanced
+  Scan (API). Use when the user asks for dependency audit, npm audit, pip audit,
+  security gate, pre-deploy check, vulnerability scan, or before merge/release/deploy.
+---
+
 # Vulnix Gate Skill (Base)
 
 ## Purpose
@@ -33,3 +42,18 @@ Run a security gate in two levels:
 ## Output
 
 Always return one JSON object using `schemas/scan_result.schema.json`.
+
+## Contextual reminders (optional, low noise)
+
+Skills do **not** run in the background. Use these layers for soft nudges:
+
+1. **Chat (this skill + project `AGENTS.md`)**  
+   When the user mentions merge, PR, deploy, release, or finishing a feature — add **one short line** suggesting vulnix-gate free scan. Do not repeat in the same session after the user ran a scan or declined.
+
+2. **Cursor hook** (`hooks/vulnix-gate-remind.sh` + `hooks/hooks.json.example`)  
+   Before `git push` / `git merge` / `gh pr` — show a `user_message` reminder (cooldown via `VULNIX_GATE_REMINDER_COOLDOWN_SEC`, default 1h). Disable: `VULNIX_GATE_REMINDERS=0`.
+
+3. **Git pre-push** (`hooks/git-pre-push.sample.sh`)  
+   Terminal banner before push, no Cursor required.
+
+See `hooks/README.md` and `templates/AGENTS-reminders.snippet.md` for install steps.

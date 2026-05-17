@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/vulnix-gate-remind.sh",
+        "matcher": "git push|git merge|gh pr create|gh pr merge"
+      }
+    ]
+  }
+}
